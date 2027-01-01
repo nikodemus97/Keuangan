@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#153f38">
+  <meta name="description" content="Dompet Rapi: catat keuangan, rekening, dan anggaran Anda secara lokal.">
+  <title>Dompet Rapi — Keuangan pribadi</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="#dashboard" aria-label="Dompet Rapi, dashboard"><span class="brand-logo"><span></span><span></span><span></span></span><span>dompet<span class="brand-light">rapi</span><small>Keuangan pribadi</small></span></a>
+      <nav id="navigation" aria-label="Menu utama">
+        <a href="#dashboard" data-view="dashboard"><span class="nav-icon" aria-hidden="true">◫</span>Dashboard</a>
+        <a href="#transaksi" data-view="transaksi"><span class="nav-icon" aria-hidden="true">⇄</span>Transaksi</a>
+        <a href="#akun" data-view="akun"><span class="nav-icon" aria-hidden="true">▤</span>Rekening</a>
+        <a href="#anggaran" data-view="anggaran"><span class="nav-icon" aria-hidden="true">◎</span>Anggaran</a>
+        <a href="#laporan" data-view="laporan"><span class="nav-icon" aria-hidden="true">▥</span>Laporan</a>
+        <a href="#pengaturan" data-view="pengaturan"><span class="nav-icon" aria-hidden="true">⚙</span>Pengaturan</a>
+      </nav>
+      <div class="side-foot"><span class="live-dot"></span><div><strong id="storage-status">Tersimpan di perangkat</strong><small>Data pribadi, tanpa login</small></div></div>
+    </aside>
+    <main class="main">
+      <header class="topbar"><div><p class="eyebrow" id="section-label">RINGKASAN</p><h1 id="page-title">Dashboard</h1><p id="page-subtitle">Pantau keuangan pribadi Anda.</p></div><div class="header-actions"><label class="period-control"><span>Periode</span><input id="period" type="month" aria-label="Bulan laporan"></label><button class="button primary" id="add-trans"><span class="plus">＋</span> Transaksi baru</button></div></header>
+      <section id="alert-area" aria-live="polite"></section>
+      <div id="content"></div>
+      <footer class="main-foot">Dompet Rapi <span>•</span> Catatan keuangan lokal <span>•</span> <a href="#pengaturan">Cadangkan data</a></footer>
+    </main>
+  </div>
+  <dialog id="dialog"><form id="dialog-form" method="dialog"><div class="dialog-top"><div><p class="eyebrow" id="dialog-kicker">CATATAN</p><h2 id="dialog-title"></h2></div><button class="close" type="button" data-close aria-label="Tutup">×</button></div><div id="dialog-body"></div><div id="form-error" role="alert"></div><div class="modal-actions"><button type="button" class="button secondary" data-close>Batal</button><button type="submit" class="button primary">Simpan</button></div></form></dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <input id="import-file" type="file" accept="application/json,.json" hidden>
+  <noscript>Aplikasi membutuhkan JavaScript. Aktifkan JavaScript di browser Anda.</noscript>
+</body>
+</html>
